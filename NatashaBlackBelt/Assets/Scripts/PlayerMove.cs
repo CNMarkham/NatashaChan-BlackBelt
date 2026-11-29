@@ -37,4 +37,5 @@ public class PlayerMove : MonoBehaviour
         viewCamera.transform.localEulerAngles = new Vector3(pitch, 0, 0);
         transform.eulerAngles = new Vector3(0, yaw);
     }
+
 }
