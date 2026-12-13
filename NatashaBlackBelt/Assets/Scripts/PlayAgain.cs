@@ -3,9 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class PlayerDeath : MonoBehaviour
+public class PlayAgain : MonoBehaviour
 {
-    public GameObject Player;
     // Start is called before the first frame update
     void Start()
     {
@@ -17,14 +16,8 @@ public class PlayerDeath : MonoBehaviour
     {
         
     }
-
-    private void OnCollisionEnter(Collision collision)
+    public void OnMouseDown()
     {
-        if (collision.gameObject.tag == "Player")
-        {
-            Destroy(Player);
-           SceneManager.LoadScene(4);
-            
-        }
+        SceneManager.LoadScene(2);
     }
 }

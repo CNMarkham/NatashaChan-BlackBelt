@@ -29,6 +29,7 @@ public class MazeEnemyAI: MonoBehaviour
         if (distance <= 30f)
         {
             agent.SetDestination(player.position);
+            moveSpeed = 5f;
         }
         else
         {
