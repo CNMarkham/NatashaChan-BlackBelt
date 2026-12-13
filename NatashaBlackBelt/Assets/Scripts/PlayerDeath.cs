@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerDeath : MonoBehaviour
 {
@@ -22,6 +23,8 @@ public class PlayerDeath : MonoBehaviour
         if (collision.gameObject.tag == "Player")
         {
             Destroy(Player);
+           SceneManager.LoadScene(4);
+            
         }
     }
 }

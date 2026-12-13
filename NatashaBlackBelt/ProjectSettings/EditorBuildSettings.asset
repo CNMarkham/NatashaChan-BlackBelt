@@ -17,4 +17,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Cottage.unity
     guid: 10f7d4d485df84945b91bd2fab6f2d0c
+  - enabled: 1
+    path: Assets/Scenes/You Died.unity
+    guid: 3bc4c8c25f4120e43971c086024b80e4
   m_configObjects: {}
