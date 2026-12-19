@@ -45,8 +45,11 @@ public class MazeEnemyAI: MonoBehaviour
                     timer = 0f;
 
                 }
-    }
+
+                
+            }
     
         }
+
     }
 }

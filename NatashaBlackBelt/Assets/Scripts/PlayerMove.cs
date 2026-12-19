@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class PlayerMove : MonoBehaviour
 {
@@ -12,9 +13,9 @@ public class PlayerMove : MonoBehaviour
     public float yaw;
     public float pitch;
     public int MaxPlayerHealth = 100;
-    public int CurrentaPlayerHealth;
+    public int CurrentPlayerHealth = 100;
     public int Enemydamage = 25;
-    public GameObject BloodSpatter;
+    public Image BloodSplatter;
     public GameObject Player;
     Rigidbody rb;
     public GameObject viewCamera;
@@ -25,6 +26,7 @@ public class PlayerMove : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        BloodSplatter.enabled = false;
     }
 
     // Update is called once per frame
@@ -51,20 +53,22 @@ public class PlayerMove : MonoBehaviour
         if (collision.gameObject.CompareTag("Enemy"))
         {
             TakeDamage(25);
-            //Instantiate(BloodSpatter, new Vector3(-324, 8, 0), Quaternion.identity);
-            speedy -= 9;
-            speedx -= 9;
+            speedy -= 10;
+            speedx -= 10;
+            BloodSplatter.enabled = true;
         }
     }
     public void TakeDamage(int damage)
     {
-        CurrentaPlayerHealth -= damage;
-        Debug.Log("Player Health: " + CurrentaPlayerHealth);
+        CurrentPlayerHealth -= damage;
+        Debug.Log("Player Health: " + CurrentPlayerHealth);
 
-        if (CurrentaPlayerHealth <= 0 || speedy <= 0)
+        if (CurrentPlayerHealth <= 0 || speedy <= 0)
         {
             Destroy(Player);
             SceneManager.LoadScene(4);
+            Cursor.lockState = CursorLockMode.Confined;
+            Cursor.visible = true;
         }
     }
 
